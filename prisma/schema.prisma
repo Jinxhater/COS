@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Dream {
+  id            String   @id @default(cuid())
+  title         String
+  description   String
+  mood          String?
+  interpretation String?
+  imageUrl      String?
+  imagePrompt   String?
+  audioUrl      String?
+  isFavorite    Boolean  @default(false)
+  starredAt     DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
